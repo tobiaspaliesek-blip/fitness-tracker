@@ -449,6 +449,9 @@ function updateMonthlyWorkoutsChart() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+                padding: { left: 0, right: 4, top: 2, bottom: 0 }
+            },
             plugins: {
                 legend: {
                     labels: {
@@ -458,7 +461,8 @@ function updateMonthlyWorkoutsChart() {
             },
             scales: {
                 x: {
-                    offset: true,
+                    offset: false,
+                    bounds: "ticks",
                     ticks: {
                         color: "#9ca3af",
                         autoSkip: false,
@@ -476,7 +480,8 @@ function updateMonthlyWorkoutsChart() {
                     ticks: {
                         color: "#9ca3af",
                         precision: 0,
-                        stepSize: 1
+                        stepSize: 1,
+                        padding: 3
                     },
                     grid: {
                         color: "#374151"

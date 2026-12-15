@@ -1201,3 +1201,104 @@ button:focus-visible {
         gap: 0;
     }
 }
+
+
+/* ZJEDNOTENÉ FORMULÁRE – dátum, čas a filtre */
+.date-time-fields input,
+#recordMuscleFilter,
+.filter-options select,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+select {
+    color: #f9fafb;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 15px;
+    min-height: 46px;
+}
+
+.date-time-fields input {
+    width: 100%;
+    min-width: 0;
+    margin: 8px 0 18px;
+    padding: 10px 12px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color-scheme: dark;
+}
+
+.date-time-fields input:focus,
+#recordMuscleFilter:focus,
+select:focus,
+input:focus {
+    outline: 2px solid rgba(41, 175, 224, 0.45);
+    border-color: #29AFE0;
+    outline-offset: 1px;
+}
+
+.date-time-fields input::-webkit-calendar-picker-indicator {
+    opacity: 0.8;
+    cursor: pointer;
+    filter: invert(1);
+}
+
+#recordMuscleFilter {
+    display: block;
+    width: 100%;
+    margin: 8px 0 14px;
+    padding: 10px 12px;
+    color-scheme: dark;
+}
+
+.records-details > label,
+.history-filters .filter-options > label,
+.workout > label,
+.chart-section > label {
+    display: block;
+    color: #d1d5db;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 14px 0 7px;
+}
+
+.records-details summary,
+.history-filters summary,
+.session-details summary {
+    color: #29AFE0;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Graf – menší prázdny okraj pred januárom */
+.monthly-chart-container {
+    padding: 10px 8px 10px 2px;
+}
+
+@media (max-width: 600px) {
+    .date-time-fields {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+        gap: 8px;
+    }
+
+    .date-time-fields input {
+        min-height: 44px;
+        padding: 9px 6px;
+        font-size: 14px;
+    }
+
+    #recordMuscleFilter {
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .monthly-chart-container {
+        height: 220px;
+        padding: 8px 5px 8px 0;
+    }
+}
