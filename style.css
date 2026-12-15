@@ -439,11 +439,6 @@ input[type="datetime-local"] {
     font-weight: bold;
 }
 
-@media (max-width: 600px) {
-    .statistics-grid {
-        grid-template-columns: 1fr;
-    }
-}
 /* GRAF VÝKONU */
 .records-section {
     margin-top: 25px;
@@ -685,8 +680,37 @@ input[type="datetime-local"] {
 }
 
 @media (max-width: 600px) {
+
     .statistics-grid {
         grid-template-columns: 1fr;
+    }
+
+    body {
+        font-size: 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .workout,
+    .statistics,
+    .history {
+        padding: 18px;
+    }
+
+    .stat-card {
+        min-height: 90px;
+        padding: 15px;
+    }
+
+    button {
+        min-height: 44px;
     }
 }
 /* OBJEM PODĽA SVALOVÝCH PARTIÍ */
