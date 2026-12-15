@@ -31,8 +31,12 @@
     <input type="text" id="workoutName"
            placeholder="Napr. Prsia + triceps">
 
-    <label for="workoutDate">Dátum a čas tréningu:</label>
-    <input type="datetime-local" id="workoutDate">
+    <label>Dátum a čas tréningu:</label>
+    <div class="date-time-fields">
+        <input type="date" id="workoutDateInput" aria-label="Dátum tréningu">
+        <input type="time" id="workoutTimeInput" aria-label="Čas tréningu">
+    </div>
+    <input type="hidden" id="workoutDate">
 
     <hr>
 
@@ -96,6 +100,17 @@
     <details class="records-details">
         <summary>Zobraziť osobné rekordy</summary>
 
+        <label for="recordMuscleFilter">Filtrovať podľa svalovej partie:</label>
+        <select id="recordMuscleFilter" onchange="updatePersonalRecords()">
+            <option value="">Všetky partie</option>
+            <option value="Prsia">Prsia</option>
+            <option value="Chrbát">Chrbát</option>
+            <option value="Ramená">Ramená</option>
+            <option value="Biceps">Biceps</option>
+            <option value="Triceps">Triceps</option>
+            <option value="Nohy">Nohy</option>
+            <option value="Brucho">Brucho</option>
+        </select>
         <div id="personalRecords">
             <p>Zatiaľ nemáš zaznamenané žiadne rekordy.</p>
         </div>

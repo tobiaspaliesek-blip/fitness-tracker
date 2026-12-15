@@ -679,40 +679,6 @@ input[type="datetime-local"] {
     margin: 10px 0;
 }
 
-@media (max-width: 600px) {
-
-    .statistics-grid {
-        grid-template-columns: 1fr;
-    }
-
-    body {
-        font-size: 15px;
-    }
-
-    header h1 {
-        font-size: 26px;
-        letter-spacing: 2px;
-    }
-
-    h2 {
-        font-size: 22px;
-    }
-
-    .workout,
-    .statistics,
-    .history {
-        padding: 18px;
-    }
-
-    .stat-card {
-        min-height: 90px;
-        padding: 15px;
-    }
-
-    button {
-        min-height: 44px;
-    }
-}
 /* OBJEM PODĽA SVALOVÝCH PARTIÍ */
 .muscle-statistics {
     margin-top: 30px;
@@ -878,4 +844,360 @@ button:focus-visible {
 }
 .exercise-title button {
     transform: translateX(-15px);
+}
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    header {
+        padding: 20px 14px;
+    }
+
+    header h1 {
+        font-size: 27px;
+        line-height: 1.15;
+        letter-spacing: 2px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    main {
+        padding: 10px;
+        margin: 10px auto 20px;
+    }
+
+    .welcome,
+    .workout,
+    .statistics,
+    .history {
+        padding: 16px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+    }
+
+    h2 {
+        font-size: 21px;
+        line-height: 1.25;
+        margin-bottom: 14px;
+    }
+
+    .workout h3,
+    .history h3 {
+        font-size: 17px;
+        margin: 16px 0 10px;
+    }
+
+    p,
+    label {
+        font-size: 14px;
+    }
+
+    input,
+    select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+        padding: 11px;
+    }
+
+    button {
+        min-height: 42px;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .statistics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        min-height: 95px;
+        padding: 12px 8px;
+    }
+
+    .stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .stat-card h3,
+    .stat-card p {
+        margin: 4px 0;
+    }
+
+    .stat-card strong {
+        font-size: 22px;
+    }
+
+    .records-section,
+    .muscle-statistics,
+    .monthly-statistics,
+    .chart-section {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .chart-container,
+    .monthly-chart-container {
+        height: 190px;
+    }
+
+    .session-card {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .session-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .session-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .filter-options {
+        gap: 8px;
+    }
+
+    .history-filters,
+    .records-details {
+        margin: 10px 0 14px;
+    }
+
+    .history-filters summary,
+    .records-details summary {
+        padding: 9px 0;
+    }
+}
+
+
+/* FINAL RESPONSIVE LAYOUT – unified spacing and compact mobile cards */
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.stat-card {
+    width: auto;
+    min-width: 0;
+}
+
+.monthly-chart-container,
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.monthly-chart-container {
+    height: 280px;
+    padding: 12px;
+}
+
+.chart-container {
+    height: 260px;
+}
+
+.records-details summary,
+.history-filters summary,
+.session-details summary {
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 100%;
+        max-width: 520px;
+        padding: 10px;
+    }
+
+    header {
+        padding: 22px 14px;
+    }
+
+    header h1 {
+        font-size: 27px;
+        line-height: 1.15;
+        letter-spacing: 2px;
+    }
+
+    .welcome, .workout, .statistics, .history {
+        padding: 16px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+    }
+
+    .statistics {
+        padding: 17px;
+    }
+
+    .statistics-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row;
+        gap: 9px;
+        margin-bottom: 22px;
+    }
+
+    .statistics-grid > .stat-card {
+        display: flex;
+        width: auto !important;
+        min-width: 0;
+        min-height: 100px;
+        padding: 12px 7px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .statistics-grid > .stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .stat-card h3 {
+        font-size: 12px;
+        line-height: 1.3;
+        margin: 0 0 7px;
+    }
+
+    .stat-card p {
+        font-size: 22px;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .records-section, .muscle-statistics, .monthly-statistics, .chart-section {
+        margin-top: 22px;
+        margin-bottom: 22px;
+    }
+
+    .records-section h3, .muscle-statistics h3,
+    .monthly-statistics h3, .chart-section h3 {
+        font-size: 17px;
+        line-height: 1.3;
+        margin-bottom: 12px;
+    }
+
+    .monthly-chart-container {
+        height: 230px;
+        padding: 8px 6px;
+        overflow: hidden;
+    }
+
+    .chart-container {
+        height: 220px;
+        margin-top: 12px;
+    }
+
+    .year-navigation {
+        gap: 18px;
+        margin: 12px 0 15px;
+    }
+
+    .year-navigation span {
+        font-size: 19px;
+    }
+
+    .year-navigation button {
+        min-width: 42px;
+        min-height: 40px;
+        padding: 7px 12px;
+    }
+
+    .record-card, .muscle-stat-card {
+        padding: 12px;
+        min-height: 0;
+    }
+
+    .history-filters {
+        margin: 10px 0 16px;
+    }
+
+    .filter-options {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .filter-options label {
+        margin: 7px 0 0;
+    }
+
+    .filter-options select {
+        margin-bottom: 5px;
+    }
+
+    .session-card {
+        padding: 13px;
+        margin: 12px 0;
+    }
+
+    .session-actions {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .session-actions button {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 6px;
+    }
+}
+
+@media (max-width: 360px) {
+    .statistics-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .statistics-grid > .stat-card:last-child {
+        grid-column: auto;
+    }
+    .monthly-chart-container {
+        height: 220px;
+    }
+}
+
+
+/* Dátum a čas – samostatné, zarovnané polia */
+.date-time-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.date-time-fields input {
+    width: 100%;
+    min-width: 0;
+    margin: 10px 0 20px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color-scheme: dark;
+}
+
+#recordMuscleFilter {
+    margin-top: 8px;
+}
+
+.set-duration {
+    grid-column: 2 / -1;
+    text-align: center;
+}
+
+@media (max-width: 380px) {
+    .date-time-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
 }

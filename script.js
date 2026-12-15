@@ -18,13 +18,31 @@ const exercises = {
 
 function setCurrentDate() {
     const now = new Date();
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    const value = localDate.toISOString().slice(0, 16);
 
-    const localDate = new Date(
-        now.getTime() - now.getTimezoneOffset() * 60000
-    );
+    document.getElementById("workoutDateInput").value = value.slice(0, 10);
+    document.getElementById("workoutTimeInput").value = value.slice(11, 16);
+    syncWorkoutDate();
+}
 
-    document.getElementById("workoutDate").value =
-        localDate.toISOString().slice(0, 16);
+function syncWorkoutDate() {
+    const date = document.getElementById("workoutDateInput").value;
+    const time = document.getElementById("workoutTimeInput").value;
+    document.getElementById("workoutDate").value = date && time ? `${date}T${time}` : "";
+}
+
+function isTimedExercise(exercise) {
+    return exercise.name.toLowerCase() === "plank";
+}
+
+function formatDuration(seconds) {
+    const total = Number(seconds) || 0;
+    const minutes = Math.floor(total / 60);
+    const remainingSeconds = total % 60;
+    if (minutes === 0) return `${remainingSeconds} s`;
+    if (remainingSeconds === 0) return `${minutes} min`;
+    return `${minutes} min ${remainingSeconds} s`;
 }
 
 
@@ -59,10 +77,12 @@ function selectExercise(name, muscle) {
 
 
 function addExercise(name, muscle) {
+    const timed = name.toLowerCase() === "plank";
     currentSession.exercises.push({
         name: name,
         muscle: muscle,
-        sets: [{ weight: "", reps: "" }]
+        timed: timed,
+        sets: [timed ? { durationSeconds: "" } : { weight: "", reps: "" }]
     });
 
     displayCurrentWorkout();
@@ -100,15 +120,23 @@ function displayCurrentWorkout() {
                         </button>
                     </div>
 
-                    <label>Hmotnosť (kg):</label>
-                    <input type="number" min="0" step="0.5"
-                        value="${set.weight}"
-                        onchange="updateSet(${index}, ${setIndex}, 'weight', this.value)">
+                    ${isTimedExercise(exercise) ? `
+                        <label>Trvanie (sekundy):</label>
+                        <input type="number" min="1" step="1" inputmode="numeric"
+                            placeholder="Napr. 45"
+                            value="${set.durationSeconds ?? ""}"
+                            onchange="updateSet(${index}, ${setIndex}, 'durationSeconds', this.value)">
+                    ` : `
+                        <label>Hmotnosť (kg):</label>
+                        <input type="number" min="0" step="0.5"
+                            value="${set.weight ?? ""}"
+                            onchange="updateSet(${index}, ${setIndex}, 'weight', this.value)">
 
-                    <label>Počet opakovaní:</label>
-                    <input type="number" min="1"
-                        value="${set.reps}"
-                        onchange="updateSet(${index}, ${setIndex}, 'reps', this.value)">
+                        <label>Počet opakovaní:</label>
+                        <input type="number" min="1"
+                            value="${set.reps ?? ""}"
+                            onchange="updateSet(${index}, ${setIndex}, 'reps', this.value)">
+                    `}
                 </div>
             `;
         });
@@ -118,10 +146,10 @@ function displayCurrentWorkout() {
 
 // PRIDANIE SÉRIE
 function addSet(index) {
-    currentSession.exercises[index].sets.push({
-        weight: "",
-        reps: ""
-    });
+    const exercise = currentSession.exercises[index];
+    exercise.sets.push(isTimedExercise(exercise)
+        ? { durationSeconds: "" }
+        : { weight: "", reps: "" });
 
     displayCurrentWorkout();
 }
@@ -162,6 +190,7 @@ function removeExercise(index) {
 
 function saveWorkout() {
     const name = document.getElementById("workoutName").value.trim();
+    syncWorkoutDate();
     const date = document.getElementById("workoutDate").value;
 
     if (!name || !date || currentSession.exercises.length === 0) {
@@ -170,10 +199,18 @@ function saveWorkout() {
     }
 
     for (const exercise of currentSession.exercises) {
-        if (exercise.sets.length === 0 ||
-            exercise.sets.some(set => set.weight === "" || set.reps === "" ||
-                Number(set.reps) < 1 || Number(set.weight) < 0)) {
-            alert("Vyplň správne hmotnosť a počet opakovaní pri každej sérii.");
+        const invalidSet = exercise.sets.length === 0 || exercise.sets.some(set => {
+            if (isTimedExercise(exercise)) {
+                return set.durationSeconds === "" || Number(set.durationSeconds) < 1;
+            }
+            return set.weight === "" || set.reps === "" ||
+                Number(set.reps) < 1 || Number(set.weight) < 0;
+        });
+
+        if (invalidSet) {
+            alert(isTimedExercise(exercise)
+                ? "Vyplň trvanie planku v sekundách pri každej sérii."
+                : "Vyplň správne hmotnosť a počet opakovaní pri každej sérii.");
             return;
         }
     }
@@ -230,6 +267,7 @@ function updateStatistics() {
         session.exercises.forEach(function(exercise) {
             exercise.sets.forEach(function(set) {
                 totalSets++;
+                if (isTimedExercise(exercise)) return;
 
                 const weight = Number(set.weight) || 0;
                 const reps = Number(set.reps) || 0;
@@ -248,21 +286,22 @@ function updateStatistics() {
 function updatePersonalRecords() {
     const sessions = JSON.parse(localStorage.getItem("trainingSessions")) || [];
     const recordsContainer = document.getElementById("personalRecords");
-
+    const selectedMuscle = document.getElementById("recordMuscleFilter")?.value || "";
     const records = {};
 
     sessions.forEach(function(session) {
         session.exercises.forEach(function(exercise) {
+            if (isTimedExercise(exercise)) return;
+            if (selectedMuscle && exercise.muscle !== selectedMuscle) return;
+
             exercise.sets.forEach(function(set) {
                 const weight = Number(set.weight);
-
-                if (set.weight === "" || !Number.isFinite(weight)) {
-                    return;
-                }
+                if (set.weight === "" || !Number.isFinite(weight)) return;
 
                 if (!records[exercise.name] || weight > records[exercise.name].weight) {
                     records[exercise.name] = {
                         weight: weight,
+                        muscle: exercise.muscle,
                         date: session.date
                     };
                 }
@@ -271,28 +310,21 @@ function updatePersonalRecords() {
     });
 
     const exerciseNames = Object.keys(records);
-
     if (exerciseNames.length === 0) {
-        recordsContainer.innerHTML =
-            "<p>Zatiaľ nemáš zaznamenané žiadne rekordy.</p>";
+        recordsContainer.innerHTML = "<p>Pre túto svalovú partiu zatiaľ nemáš zaznamenané žiadne rekordy.</p>";
         return;
     }
 
     recordsContainer.innerHTML = "";
-
     exerciseNames.forEach(function(name) {
         const record = records[name];
-
         recordsContainer.innerHTML += `
             <div class="record-card">
                 <div>
                     <h4>${name}</h4>
-                    <p>Osobný rekord</p>
+                    <p>${record.muscle} · osobný rekord</p>
                 </div>
-
-                <div class="record-weight">
-                    ${record.weight} kg
-                </div>
+                <div class="record-weight">${record.weight} kg</div>
             </div>
         `;
     });
@@ -306,6 +338,7 @@ function updateMuscleVolume() {
 
     sessions.forEach(function(session) {
         session.exercises.forEach(function(exercise) {
+            if (isTimedExercise(exercise)) return;
             const muscle = exercise.muscle;
 
             if (!muscleVolumes[muscle]) {
@@ -377,11 +410,8 @@ function updateMonthlyWorkoutsChart() {
         localStorage.getItem("trainingSessions")
     ) || [];
 
-    const months = [
-        "Január", "Február", "Marec", "Apríl",
-        "Máj", "Jún", "Júl", "August",
-        "September", "Október", "November", "December"
-    ];
+    const months = ["Jan", "Feb", "Mar", "Apr", "Máj", "Jún",
+        "Júl", "Aug", "Sep", "Okt", "Nov", "Dec"];
 
     const counts = Array(12).fill(0);
 
@@ -428,8 +458,14 @@ function updateMonthlyWorkoutsChart() {
             },
             scales: {
                 x: {
+                    offset: true,
                     ticks: {
-                        color: "#9ca3af"
+                        color: "#9ca3af",
+                        autoSkip: false,
+                        maxRotation: 0,
+                        minRotation: 0,
+                        padding: 2,
+                        font: { size: 9 }
                     },
                     grid: {
                         display: false
@@ -543,8 +579,9 @@ if (filteredSessions.length === 0) {
                                     ${exercise.sets.map((set, index) => `
                                         <div class="set-row">
                                             <span>Séria ${index + 1}</span>
-                                            <strong>${set.weight} kg</strong>
-                                            <strong>${set.reps} opak.</strong>
+                                            ${isTimedExercise(exercise)
+                                                ? `<strong class="set-duration">${formatDuration(set.durationSeconds)}</strong>`
+                                                : `<strong>${set.weight} kg</strong><strong>${set.reps} opak.</strong>`}
                                         </div>
                                     `).join("")}
                                 </div>
@@ -582,7 +619,10 @@ function editSession(id) {
     };
 
     document.getElementById("workoutName").value = session.name;
-    document.getElementById("workoutDate").value = session.date;
+    const savedDate = session.date || "";
+    document.getElementById("workoutDateInput").value = savedDate.slice(0, 10);
+    document.getElementById("workoutTimeInput").value = savedDate.slice(11, 16);
+    syncWorkoutDate();
 
     displayCurrentWorkout();
     document.getElementById("workoutName").scrollIntoView({ behavior: "smooth" });
