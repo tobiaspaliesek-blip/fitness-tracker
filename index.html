@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#111827">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja fitness aplikácia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>FITNESS TRACKER</h1>
+        <p>Maj svoj tréning pod kontrolou</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Vitaj vo svojej fitness aplikácii!</h2>
+            <p>Na jednom mieste môžeš zaznamenávať svoje tréningy a sledovať svoj pokrok.</p>
+        </section>
+
+        <section class="workout">
+    <h2>Nový tréning</h2>
+
+    <label for="workoutName">Názov tréningu:</label>
+    <input type="text" id="workoutName"
+           placeholder="Napr. Prsia + triceps">
+
+    <label for="workoutDate">Dátum a čas tréningu:</label>
+    <input type="datetime-local" id="workoutDate">
+
+    <hr>
+
+    <h3>Pridanie cviku</h3>
+
+   <h3>Vyber svalovú partiu</h3>
+
+<div class="muscle-grid">
+    <button type="button" onclick="openExerciseModal('Prsia')">Prsia</button>
+    <button type="button" onclick="openExerciseModal('Chrbát')">Chrbát</button>
+    <button type="button" onclick="openExerciseModal('Ramená')">Ramená</button>
+    <button type="button" onclick="openExerciseModal('Biceps')">Biceps</button>
+    <button type="button" onclick="openExerciseModal('Triceps')">Triceps</button>
+    <button type="button" onclick="openExerciseModal('Nohy')">Nohy</button>
+    <button type="button" onclick="openExerciseModal('Brucho')">Brucho</button>
+</div>
+
+<div id="exerciseModal" class="modal">
+    <div class="modal-content">
+        <button type="button" class="close-modal"
+            onclick="closeExerciseModal()">×</button>
+
+        <h3 id="modalTitle">Vyber si cvik</h3>
+
+        <div id="exerciseList"></div>
+    </div>
+</div>
+
+    <div id="currentWorkout"></div>
+
+    <button type="button" onclick="saveWorkout()">
+        Uložiť celý tréning
+    </button>
+</section>
+
+<section class="statistics">
+    <h2>Štatistiky tréningov</h2>
+
+    <!-- ZÁKLADNÉ ŠTATISTIKY -->
+    <div class="statistics-grid">
+        <div class="stat-card">
+            <h3>Počet tréningov</h3>
+            <p id="totalWorkouts">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Počet sérií</h3>
+            <p id="totalSets">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Tréningový objem</h3>
+            <p id="totalVolume">0 kg</p>
+        </div>
+    </div>
+
+    <!-- OSOBNÉ REKORDY -->
+    <div class="records-section">
+    <h3>Osobné rekordy</h3>
+
+    <details class="records-details">
+        <summary>Zobraziť osobné rekordy</summary>
+
+        <div id="personalRecords">
+            <p>Zatiaľ nemáš zaznamenané žiadne rekordy.</p>
+        </div>
+    </details>
+</div>
+    <div class="muscle-statistics">
+    <h3>Tréningový objem podľa svalových partií</h3>
+
+    <div id="muscleVolumeStats">
+        <p>Zatiaľ nie sú dostupné žiadne údaje.</p>
+    </div>
+</div>
+
+<div class="monthly-statistics">
+    <h3>Počet tréningov za jednotlivé mesiace</h3>
+
+<div class="year-navigation">
+    <button type="button" onclick="changeMonthlyYear(-1)">❮</button>
+    <span id="selectedYear">2026</span>
+    <button type="button" onclick="changeMonthlyYear(1)">❯</button>
+</div>
+
+    <div class="monthly-chart-container">
+        <canvas id="monthlyWorkoutsChart"></canvas>
+    </div>
+</div>
+
+    <!-- VÝVOJ VÝKONU -->
+    <div class="chart-section">
+        <h3>Vývoj výkonu</h3>
+
+        <label for="exerciseChartSelect">Vyber cvik:</label>
+
+        <select id="exerciseChartSelect" onchange="updateExerciseChart()">
+            <option value="">Vyber cvik</option>
+        </select>
+
+        <div class="chart-container" id="chartContainer" style="display: none;">
+            <canvas id="exerciseChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="history">
+    <h2>História tréningov</h2>
+
+    <details class="history-filters">
+        <summary>Zobraziť filtre</summary>
+
+        <div class="filter-options">
+            <label for="muscleFilter">Svalová partia</label>
+            <select id="muscleFilter" onchange="displaySessions()">
+                <option value="">Všetky partie</option>
+                <option value="Prsia">Prsia</option>
+                <option value="Chrbát">Chrbát</option>
+                <option value="Ramená">Ramená</option>
+                <option value="Biceps">Biceps</option>
+                <option value="Triceps">Triceps</option>
+                <option value="Nohy">Nohy</option>
+                <option value="Brucho">Brucho</option>
+            </select>
+
+            <label for="yearFilter">Rok</label>
+            <select id="yearFilter" onchange="displaySessions()">
+                <option value="">Všetky roky</option>
+            </select>
+
+            <label for="monthFilter">Mesiac</label>
+            <select id="monthFilter" onchange="displaySessions()">
+                <option value="">Všetky mesiace</option>
+                <option value="0">Január</option>
+                <option value="1">Február</option>
+                <option value="2">Marec</option>
+                <option value="3">Apríl</option>
+                <option value="4">Máj</option>
+                <option value="5">Jún</option>
+                <option value="6">Júl</option>
+                <option value="7">August</option>
+                <option value="8">September</option>
+                <option value="9">Október</option>
+                <option value="10">November</option>
+                <option value="11">December</option>
+            </select>
+
+            <button type="button" onclick="resetHistoryFilters()">
+                Zrušiť filtre
+            </button>
+        </div>
+    </details>
+
+    <div id="workoutHistory"></div>
+</section>
+        
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
