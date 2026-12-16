@@ -1302,3 +1302,96 @@ input:focus {
         padding: 8px 5px 8px 0;
     }
 }
+
+
+/* DOPLNKY PRE VYHĽADÁVANIE CVIKOV A ZBALITEĽNÚ HISTÓRIU */
+.exercise-search-label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+.exercise-search {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 0 0 12px;
+    padding: 11px 13px;
+    color: #f9fafb;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.no-exercises-found {
+    padding: 12px 0;
+    color: #9ca3af;
+}
+
+.history-details {
+    margin-top: 8px;
+}
+
+.history-main-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    color: #29AFE0;
+    font-size: 21px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.history-main-summary::-webkit-details-marker {
+    display: none;
+}
+
+.history-main-summary::after {
+    content: "+";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 8px;
+    background: #29AFE0;
+    color: #111827;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.history-details[open] > .history-main-summary::after {
+    content: "−";
+}
+
+@media (max-width: 600px) {
+    /* Na mobile sú dátum a čas pod sebou, nie natlačené vedľa seba. */
+    .date-time-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .date-time-fields input {
+        width: 100%;
+        min-height: 46px;
+        margin: 7px 0 12px;
+        text-align: left;
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+
+    .history-main-summary {
+        font-size: 20px;
+    }
+
+    .exercise-search {
+        font-size: 16px;
+    }
+}

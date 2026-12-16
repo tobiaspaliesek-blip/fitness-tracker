@@ -60,7 +60,9 @@
             onclick="closeExerciseModal()">×</button>
 
         <h3 id="modalTitle">Vyber si cvik</h3>
-
+        <label class="exercise-search-label" for="exerciseSearch">Vyhľadať cvik</label>
+        <input type="search" id="exerciseSearch" class="exercise-search"
+            placeholder="Začni písať názov cviku..." oninput="filterExerciseList()">
         <div id="exerciseList"></div>
     </div>
 </div>
@@ -155,7 +157,8 @@
 </section>
 
 <section class="history">
-    <h2>História tréningov</h2>
+    <details class="history-details">
+        <summary class="history-main-summary">História tréningov</summary>
 
     <details class="history-filters">
         <summary>Zobraziť filtre</summary>
@@ -202,6 +205,7 @@
     </details>
 
     <div id="workoutHistory"></div>
+    </details>
 </section>
         
     </main>

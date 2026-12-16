@@ -5,6 +5,7 @@ let currentSession = {
 };
 
 let editingSessionId = null;
+let selectedExerciseMuscle = "";
 
 const exercises = {
     "Prsia": ["Bench press", "Tlaky s jednoručkami", "Rozpažovanie"],
@@ -47,23 +48,36 @@ function formatDuration(seconds) {
 
 
 function openExerciseModal(muscle) {
-    const modal = document.getElementById("exerciseModal");
-    const modalTitle = document.getElementById("modalTitle");
+    selectedExerciseMuscle = muscle;
+    document.getElementById("modalTitle").textContent = "Cviky – " + muscle;
+    const search = document.getElementById("exerciseSearch");
+    search.value = "";
+    renderExerciseList("");
+    document.getElementById("exerciseModal").style.display = "flex";
+    search.focus();
+}
+
+function renderExerciseList(query) {
     const exerciseList = document.getElementById("exerciseList");
+    const normalizedQuery = query.trim().toLocaleLowerCase("sk-SK");
+    const matchingExercises = (exercises[selectedExerciseMuscle] || []).filter(name =>
+        name.toLocaleLowerCase("sk-SK").includes(normalizedQuery)
+    );
 
-    modalTitle.textContent = "Cviky – " + muscle;
-    exerciseList.innerHTML = "";
+    if (matchingExercises.length === 0) {
+        exerciseList.innerHTML = "<p class=\"no-exercises-found\">Nenašiel sa žiadny cvik.</p>";
+        return;
+    }
 
-    exercises[muscle].forEach(function(exercise) {
-        exerciseList.innerHTML += `
-            <button type="button"
-                onclick="selectExercise('${exercise}', '${muscle}')">
-                ${exercise}
-            </button>
-        `;
-    });
+    exerciseList.innerHTML = matchingExercises.map(name => `
+        <button type="button" onclick='selectExercise(${JSON.stringify(name)}, ${JSON.stringify(selectedExerciseMuscle)})'>
+            ${name}
+        </button>
+    `).join("");
+}
 
-    modal.style.display = "flex";
+function filterExerciseList() {
+    renderExerciseList(document.getElementById("exerciseSearch").value);
 }
 
 function closeExerciseModal() {
@@ -122,13 +136,13 @@ function displayCurrentWorkout() {
 
                     ${isTimedExercise(exercise) ? `
                         <label>Trvanie (sekundy):</label>
-                        <input type="number" min="1" step="1" inputmode="numeric"
+                        <input type="number" min="1" step="1" inputmode="numeric" pattern="[0-9]*"
                             placeholder="Napr. 45"
                             value="${set.durationSeconds ?? ""}"
                             onchange="updateSet(${index}, ${setIndex}, 'durationSeconds', this.value)">
                     ` : `
                         <label>Hmotnosť (kg):</label>
-                        <input type="number" min="0" step="0.5"
+                        <input type="number" min="0" step="0.5" inputmode="decimal"
                             value="${set.weight ?? ""}"
                             onchange="updateSet(${index}, ${setIndex}, 'weight', this.value)">
 
@@ -461,8 +475,7 @@ function updateMonthlyWorkoutsChart() {
             },
             scales: {
                 x: {
-                    offset: false,
-                    bounds: "ticks",
+                    offset: true,
                     ticks: {
                         color: "#9ca3af",
                         autoSkip: false,
@@ -683,57 +696,64 @@ function updateExerciseOptions() {
 
 // VYTVORENIE GRAFU
 function updateExerciseChart() {
-    const selectedExercise =
-        document.getElementById("exerciseChartSelect").value;
+    const selectedExercise = document.getElementById("exerciseChartSelect").value;
+    const sessions = JSON.parse(localStorage.getItem("trainingSessions")) || [];
+    const chartContainer = document.getElementById("chartContainer");
+    const ctx = document.getElementById("exerciseChart");
 
-    const sessions =
-        JSON.parse(localStorage.getItem("trainingSessions")) || [];
+    if (exerciseChart) {
+        exerciseChart.destroy();
+        exerciseChart = null;
+    }
 
-    const labels = [];
-    const weights = [];
+    if (!selectedExercise) {
+        chartContainer.style.display = "none";
+        return;
+    }
 
-    sessions.forEach(function(session) {
-        const exercise = session.exercises.find(function(item) {
-            return item.name === selectedExercise;
+    // Chronologické zoradenie podľa skutočného dátumu aj času tréningu.
+    const orderedSessions = sessions.slice().sort((a, b) =>
+        new Date(a.date).getTime() - new Date(b.date).getTime()
+    );
+
+    const points = [];
+    let timedExercise = false;
+
+    orderedSessions.forEach(session => {
+        const exercise = session.exercises.find(item => item.name === selectedExercise);
+        if (!exercise) return;
+
+        const isTimed = isTimedExercise(exercise);
+        timedExercise = isTimed;
+        const values = isTimed
+            ? exercise.sets.map(set => Number(set.durationSeconds) || 0)
+            : exercise.sets.map(set => Number(set.weight) || 0);
+        const bestValue = values.length ? Math.max(...values) : 0;
+        const date = new Date(session.date);
+        if (!Number.isFinite(date.getTime())) return;
+
+        points.push({
+            xLabel: [date.toLocaleDateString("sk-SK"), date.toLocaleTimeString("sk-SK", {hour:"2-digit", minute:"2-digit"})],
+            date: date.getTime(),
+            value: bestValue
         });
-
-        if (exercise) {
-            const maxWeight = Math.max(
-                ...exercise.sets.map(set => Number(set.weight) || 0)
-            );
-
-            labels.push(
-                new Date(session.date).toLocaleDateString("sk-SK")
-            );
-
-            weights.push(maxWeight);
-        }
     });
 
+    if (points.length === 0) {
+        chartContainer.style.display = "none";
+        return;
+    }
 
-    const ctx = document.getElementById("exerciseChart");
-const chartContainer = document.getElementById("chartContainer");
-
-if (exerciseChart) {
-    exerciseChart.destroy();
-    exerciseChart = null;
-}
-
-if (!selectedExercise || weights.length === 0) {
-    chartContainer.style.display = "none";
-    return;
-}
-
-chartContainer.style.display = "block";
+    chartContainer.style.display = "block";
+    const unitLabel = timedExercise ? "Najdlhšie trvanie (sekundy)" : "Najvyššia hmotnosť (kg)";
 
     exerciseChart = new Chart(ctx, {
         type: "line",
-
         data: {
-            labels: labels,
+            labels: points.map(point => point.xLabel),
             datasets: [{
-                label: "Najvyššia hmotnosť (kg)",
-                data: weights,
+                label: unitLabel,
+                data: points.map(point => point.value),
                 borderColor: "#29AFE0",
                 backgroundColor: "rgba(41, 175, 224, 0.15)",
                 borderWidth: 3,
@@ -743,47 +763,43 @@ chartContainer.style.display = "block";
                 fill: true
             }]
         },
-
         options: {
             responsive: true,
             maintainAspectRatio: false,
-
             plugins: {
-                legend: {
-                    labels: {
-                        color: "#ffffff"
+                legend: { labels: { color: "#ffffff" } },
+                tooltip: {
+                    callbacks: {
+                        title: items => {
+                            const point = points[items[0].dataIndex];
+                            return new Date(point.date).toLocaleString("sk-SK");
+                        },
+                        label: item => timedExercise
+                            ? ` ${formatDuration(item.raw)}`
+                            : ` ${item.raw} kg`
                     }
                 }
             },
-
             scales: {
                 x: {
-                    ticks: {
-                        color: "#9ca3af"
-                    },
-                    grid: {
-                        color: "#374151"
-                    }
+                    ticks: { color: "#9ca3af", maxRotation: 0, autoSkip: true },
+                    grid: { color: "#374151" }
                 },
-
                 y: {
                     beginAtZero: true,
                     title: {
                         display: true,
-                        text: "Hmotnosť (kg)",
+                        text: timedExercise ? "Trvanie (sekundy)" : "Hmotnosť (kg)",
                         color: "#ffffff"
                     },
-                    ticks: {
-                        color: "#9ca3af"
-                    },
-                    grid: {
-                        color: "#374151"
-                    }
+                    ticks: { color: "#9ca3af" },
+                    grid: { color: "#374151" }
                 }
             }
         }
     });
 }
+
 window.resetHistoryFilters = function() {
     document.getElementById("muscleFilter").value = "";
     document.getElementById("yearFilter").value = "";
