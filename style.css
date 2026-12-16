@@ -1397,100 +1397,170 @@ input:focus {
 }
 
 
-/* Zarovnanie dátumu a času s poľom názvu tréningu */
-.workout,
-.workout * {
-    box-sizing: border-box;
-}
-
+/* DOLADENIE MOBILU: dátum/čas a odstránenie zbytočných medzier */
 .date-time-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
     width: 100%;
     max-width: 100%;
-    min-width: 0;
+    margin: 8px 0 14px;
 }
 
-.date-time-fields input {
+.date-time-fields input[type="date"],
+.date-time-fields input[type="time"] {
     display: block;
-    width: 100% !important;
-    max-width: 100%;
-    min-width: 0;
     box-sizing: border-box;
-    margin: 8px 0 12px;
-    padding: 10px 12px;
-    text-align: left;
-}
-
-/* 2) Opakovania používajú čisto číselnú klávesnicu na mobile. */
-.set-input-row input[type="number"] {
     width: 100%;
+    min-width: 0;
     max-width: 100%;
-    box-sizing: border-box;
+    height: 48px;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background: #111827;
+    color: #f9fafb;
+    color-scheme: dark;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: normal;
+    text-align: left;
+    text-align-last: left;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
-.set-input-row input[name="reps"],
-.set-input-row input[aria-label*="opak"] {
-    inputmode: numeric;
+.date-time-fields input::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+    padding: 0;
 }
 
-/* 3) Graf má bezpečný vnútorný okraj a celé krajné mesiace. */
-.monthly-chart-container {
-    padding: 10px 10px 10px 10px !important;
-    overflow: hidden;
+.date-time-fields input::-webkit-calendar-picker-indicator {
+    opacity: 0.75;
+    filter: invert(1);
+    margin-left: auto;
 }
 
-.chart-container,
-.monthly-chart-container {
-    box-sizing: border-box;
+.date-time-fields input:focus {
+    outline: 2px solid rgba(41, 175, 224, 0.35);
+    outline-offset: 1px;
+    border-color: #29AFE0;
 }
 
-/* 4) História používa rovnaký jednoduchý rozbaľovací štýl ako rekordy. */
-.history-main-summary {
-    display: list-item !important;
-    list-style: disclosure-closed inside !important;
-    padding: 10px 0;
-    color: #29AFE0;
-    font-size: 17px;
-    font-weight: 600;
+/* Filtre histórie: menšie a rovnomerné rozostupy */
+.history-filters {
+    margin: 8px 0 12px;
 }
 
-.history-details[open] > .history-main-summary {
-    list-style: disclosure-open inside !important;
+.history-filters .filter-options {
+    gap: 3px;
+    margin-top: 8px;
 }
 
-.history-main-summary::after {
-    content: none !important;
-    display: none !important;
+.history-filters .filter-options label {
+    margin: 8px 0 3px;
+    line-height: 1.25;
 }
 
-.history-main-summary::-webkit-details-marker {
-    display: inline !important;
+.history-filters .filter-options select {
+    margin: 0 0 5px;
+    min-height: 44px;
+    padding: 9px 11px;
+}
+
+.history-filters .filter-options button {
+    margin-top: 7px;
+}
+
+/* Štatistiky: zmenšenie prázdneho priestoru pod grafom výkonu */
+.statistics {
+    padding-bottom: 18px;
+}
+
+.records-section {
+    margin-bottom: 20px;
+}
+
+.muscle-statistics,
+.monthly-statistics {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.chart-section {
+    margin-top: 18px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.chart-section h3 {
+    margin-bottom: 10px;
+}
+
+.chart-section > label {
+    margin: 8px 0 6px;
+}
+
+.chart-section select {
+    margin-bottom: 0;
 }
 
 @media (max-width: 600px) {
     .date-time-fields {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+        margin-top: 7px;
+        margin-bottom: 12px;
     }
 
-    .date-time-fields input {
-        width: 100% !important;
-        max-width: 100%;
+    .date-time-fields input[type="date"],
+    .date-time-fields input[type="time"] {
+        width: 100%;
+        height: 46px;
         min-height: 46px;
-        margin: 8px 0 12px;
-        padding: 10px 12px;
-        text-align: left;
+        padding-left: 12px;
         font-size: 16px;
     }
 
-    .monthly-chart-container {
-        padding: 10px !important;
+    .history-filters {
+        margin: 5px 0 10px;
     }
 
-    .history-main-summary {
-        font-size: 16px;
+    .history-filters .filter-options {
+        gap: 2px;
+    }
+
+    .history-filters .filter-options label {
+        margin-top: 7px;
+        margin-bottom: 2px;
+        font-size: 14px;
+    }
+
+    .history-filters .filter-options select {
+        min-height: 42px;
+        margin-bottom: 4px;
+    }
+
+    .statistics {
+        padding-bottom: 14px;
+    }
+
+    .records-section,
+    .muscle-statistics,
+    .monthly-statistics,
+    .chart-section {
+        margin-top: 16px;
+        margin-bottom: 16px;
+    }
+
+    .chart-section {
+        margin-bottom: 0;
+    }
+
+    .chart-section h3 {
+        margin-bottom: 8px;
     }
 }

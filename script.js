@@ -147,7 +147,7 @@ function displayCurrentWorkout() {
                             onchange="updateSet(${index}, ${setIndex}, 'weight', this.value)">
 
                         <label>Počet opakovaní:</label>
-                        <input type="number" min="1" step="1" inputmode="numeric" pattern="[0-9]*"
+                        <input type="number" min="1"
                             value="${set.reps ?? ""}"
                             onchange="updateSet(${index}, ${setIndex}, 'reps', this.value)">
                     `}
@@ -497,11 +497,7 @@ function updateMonthlyWorkoutsChart() {
                         padding: 3
                     },
                     grid: {
-                        color: "#374151",
-                        drawTicks: false
-                    },
-                    border: {
-                        display: false
+                        color: "#374151"
                     }
                 }
             }
