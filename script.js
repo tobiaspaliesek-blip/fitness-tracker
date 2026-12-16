@@ -486,7 +486,13 @@ function updateMonthlyWorkoutsChart() {
                     },
                     grid: {
                         display: false,
-                        offset: true
+                        offset: true,
+                        drawTicks: false
+                    },
+                    border: {
+                        display: true,
+                        color: "#4b5563",
+                        width: 1
                     }
                 },
                 y: {
@@ -498,7 +504,14 @@ function updateMonthlyWorkoutsChart() {
                         padding: 3
                     },
                     grid: {
-                        color: "#374151"
+                        color: "#374151",
+                        drawTicks: false,
+                        drawOnChartArea: true
+                    },
+                    border: {
+                        display: true,
+                        color: "#4b5563",
+                        width: 1
                     }
                 }
             }

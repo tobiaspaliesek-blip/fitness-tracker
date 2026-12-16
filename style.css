@@ -1766,3 +1766,95 @@ input:focus {
         padding-right: 10px !important;
     }
 }
+
+
+/* Dátum a čas: dve malé polia vedľa seba, bez zbytočne roztiahnutého obalu */
+.date-time-fields {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 8px 0 14px;
+}
+
+.date-time-fields input[type="date"] {
+    width: 180px;
+}
+
+.date-time-fields input[type="time"] {
+    width: 112px;
+}
+
+.date-time-fields input[type="date"],
+.date-time-fields input[type="time"] {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    height: 42px;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 7px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background: #111827;
+    color: #f9fafb;
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 42px;
+    text-align: center;
+    text-align-last: center;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.date-time-fields input::-webkit-date-and-time-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    line-height: normal;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.date-time-fields input::-webkit-calendar-picker-indicator {
+    opacity: .75;
+    filter: invert(1);
+    margin-left: 3px;
+}
+
+/* História používa presne rovnaký detail/summary štýl ako osobné rekordy */
+.history-details {
+    margin: 0;
+    padding: 0;
+}
+
+.history-main-summary {
+    display: list-item;
+    list-style: disclosure-closed;
+    padding: 10px 0;
+    margin: 0;
+    color: #29AFE0;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.history-details[open] > .history-main-summary {
+    list-style: disclosure-open;
+}
+
+.history-main-summary::-webkit-details-marker {
+    display: inline;
+}
+
+.history-main-summary::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Mesačný graf: jasná zvislá os a mriežka ukončená presne na hranici grafu */
