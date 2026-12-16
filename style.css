@@ -1874,3 +1874,42 @@ input:focus {
         padding-left: 36px;
     }
 }
+
+
+/* História tréningov – rovnaké vnútorné zarovnanie ako pri filtroch a rekordoch */
+.history-details > .history-main-summary {
+    display: list-item;
+    list-style-position: inside;
+    list-style-type: disclosure-closed;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0 10px 26px;
+    text-align: left;
+    color: #29AFE0;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.history-details[open] > .history-main-summary {
+    list-style-type: disclosure-open;
+}
+
+.history-details > .history-main-summary::-webkit-details-marker {
+    display: inline;
+    margin-right: 7px;
+}
+
+.history-details > .history-main-summary::after {
+    content: none !important;
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .history-details > .history-main-summary {
+        padding-left: 26px;
+        font-size: 16px;
+    }
+}
