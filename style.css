@@ -1395,3 +1395,102 @@ input:focus {
         font-size: 16px;
     }
 }
+
+
+/* Zarovnanie dátumu a času s poľom názvu tréningu */
+.workout,
+.workout * {
+    box-sizing: border-box;
+}
+
+.date-time-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.date-time-fields input {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 8px 0 12px;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+/* 2) Opakovania používajú čisto číselnú klávesnicu na mobile. */
+.set-input-row input[type="number"] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.set-input-row input[name="reps"],
+.set-input-row input[aria-label*="opak"] {
+    inputmode: numeric;
+}
+
+/* 3) Graf má bezpečný vnútorný okraj a celé krajné mesiace. */
+.monthly-chart-container {
+    padding: 10px 10px 10px 10px !important;
+    overflow: hidden;
+}
+
+.chart-container,
+.monthly-chart-container {
+    box-sizing: border-box;
+}
+
+/* 4) História používa rovnaký jednoduchý rozbaľovací štýl ako rekordy. */
+.history-main-summary {
+    display: list-item !important;
+    list-style: disclosure-closed inside !important;
+    padding: 10px 0;
+    color: #29AFE0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.history-details[open] > .history-main-summary {
+    list-style: disclosure-open inside !important;
+}
+
+.history-main-summary::after {
+    content: none !important;
+    display: none !important;
+}
+
+.history-main-summary::-webkit-details-marker {
+    display: inline !important;
+}
+
+@media (max-width: 600px) {
+    .date-time-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .date-time-fields input {
+        width: 100% !important;
+        max-width: 100%;
+        min-height: 46px;
+        margin: 8px 0 12px;
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 16px;
+    }
+
+    .monthly-chart-container {
+        padding: 10px !important;
+    }
+
+    .history-main-summary {
+        font-size: 16px;
+    }
+}
