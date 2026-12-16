@@ -1330,45 +1330,15 @@ input:focus {
     color: #9ca3af;
 }
 
-.history-details {
-    margin-top: 8px;
-}
 
-.history-main-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 0;
-    color: #29AFE0;
-    font-size: 21px;
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-}
 
-.history-main-summary::-webkit-details-marker {
-    display: none;
-}
 
-.history-main-summary::after {
-    content: "+";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
-    border-radius: 8px;
-    background: #29AFE0;
-    color: #111827;
-    font-size: 22px;
-    line-height: 1;
-}
 
-.history-details[open] > .history-main-summary::after {
-    content: "−";
-}
+
+
+
+
+.history-details[open] > 
 
 @media (max-width: 600px) {
     /* Na mobile sú dátum a čas pod sebou, nie natlačené vedľa seba. */
@@ -1387,9 +1357,7 @@ input:focus {
         font-size: 16px;
     }
 
-    .history-main-summary {
-        font-size: 20px;
-    }
+    
 
     .exercise-search {
         font-size: 16px;
@@ -1567,24 +1535,11 @@ input:focus {
 
 
 /* OPRAVA: história používa rovnaký prirodzený rozbaľovací ovládač ako rekordy */
-.history-main-summary {
-    display: list-item;
-    list-style: disclosure-open;
-    padding: 10px 0;
-    color: #29AFE0;
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-}
 
-.history-main-summary::-webkit-details-marker {
-    display: inline;
-}
 
-.history-main-summary::after {
-    content: none !important;
-    display: none !important;
-}
+
+
+
 
 /* Dátum a čas – kratšie polia, text vycentrovaný */
 .date-time-fields {
@@ -1645,10 +1600,7 @@ input:focus {
         padding: 0 10px;
     }
 
-    .history-main-summary {
-        font-size: 16px;
-        padding: 9px 0;
-    }
+    
 }
 
 
@@ -1712,34 +1664,15 @@ input:focus {
 }
 
 /* História: rovnaký typ rozbaľovacieho ovládania ako osobné rekordy */
-.history-details {
-    margin: 0;
-    padding: 0;
-}
 
-.history-main-summary {
-    display: list-item;
-    list-style: disclosure-closed;
-    padding: 10px 0;
-    margin: 0;
-    color: #29AFE0;
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-}
 
-.history-details[open] > .history-main-summary {
-    list-style: disclosure-open;
-}
 
-.history-main-summary::-webkit-details-marker {
-    display: inline;
-}
 
-.history-main-summary::after {
-    content: none !important;
-    display: none !important;
-}
+.history-details[open] > 
+
+
+
+
 
 /* Graf tréningov: nechaj malý vnútorný okraj pred prvým a za posledným mesiacom. */
 .monthly-chart-container {
@@ -1756,10 +1689,7 @@ input:focus {
         width: 125px;
     }
 
-    .history-main-summary {
-        font-size: 16px;
-        padding: 9px 0;
-    }
+    
 
     .monthly-chart-container {
         padding-left: 10px !important;
@@ -1828,88 +1758,42 @@ input:focus {
 }
 
 /* História používa presne rovnaký detail/summary štýl ako osobné rekordy */
-.history-details {
-    margin: 0;
-    padding: 0;
-}
 
-.history-main-summary {
-    display: list-item;
-    list-style: disclosure-closed;
-    padding: 10px 0;
-    margin: 0;
-    color: #29AFE0;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 18px;
-}
 
-.history-details[open] > .history-main-summary {
-    list-style: disclosure-open;
-}
 
-.history-main-summary::-webkit-details-marker {
-    display: inline;
-}
 
-.history-main-summary::after {
-    display: none !important;
-    content: none !important;
-}
+.history-details[open] > 
+
+
+
+
 
 /* Mesačný graf: jasná zvislá os a mriežka ukončená presne na hranici grafu */
 
 
 /* História – zarovnanie rozbaľovacieho riadka s filtrami vnútri karty */
-.history-details > .history-main-summary {
-    box-sizing: border-box;
-    padding-left: 36px;
-    padding-right: 0;
-    width: 100%;
-    margin: 0;
-}
+.history-details > 
 
 @media (max-width: 600px) {
-    .history-details > .history-main-summary {
-        padding-left: 36px;
-    }
+    .history-details > 
 }
 
 
 /* História tréningov – rovnaké vnútorné zarovnanie ako pri filtroch a rekordoch */
-.history-details > .history-main-summary {
-    display: list-item;
-    list-style-position: inside;
-    list-style-type: disclosure-closed;
-    box-sizing: border-box;
-    width: 100%;
-    margin: 0;
-    padding: 10px 0 10px 26px;
-    text-align: left;
-    color: #29AFE0;
-    font-weight: bold;
-    font-size: 18px;
-    line-height: 1.4;
-    cursor: pointer;
-}
+.history-details > 
 
-.history-details[open] > .history-main-summary {
-    list-style-type: disclosure-open;
-}
+.history-details[open] > 
 
-.history-details > .history-main-summary::-webkit-details-marker {
-    display: inline;
-    margin-right: 7px;
-}
+.history-details > 
 
-.history-details > .history-main-summary::after {
-    content: none !important;
-    display: none !important;
-}
+.history-details > 
 
 @media (max-width: 600px) {
-    .history-details > .history-main-summary {
-        padding-left: 26px;
-        font-size: 16px;
-    }
+    .history-details > 
+}
+
+
+/* História a osobné rekordy používajú rovnaký rozbaľovací prvok a vzhľad. */
+.history-details {
+    margin: 0;
 }
