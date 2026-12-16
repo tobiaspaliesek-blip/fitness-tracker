@@ -1650,3 +1650,119 @@ input:focus {
         padding: 9px 0;
     }
 }
+
+
+/* FINÁLNA ÚPRAVA DÁTUMU A ČASU */
+.date-time-fields {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    width: 100%;
+    margin: 8px 0 14px;
+}
+
+.date-time-fields input[type="date"] {
+    width: 180px;
+    max-width: 100%;
+}
+
+.date-time-fields input[type="time"] {
+    width: 125px;
+    max-width: 100%;
+}
+
+.date-time-fields input[type="date"],
+.date-time-fields input[type="time"] {
+    box-sizing: border-box;
+    display: block;
+    height: 42px;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background: #111827;
+    color: #f9fafb;
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 42px;
+    text-align: center;
+    text-align-last: center;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.date-time-fields input::-webkit-date-and-time-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    line-height: normal;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.date-time-fields input::-webkit-calendar-picker-indicator {
+    opacity: .75;
+    filter: invert(1);
+    margin-left: 4px;
+}
+
+/* História: rovnaký typ rozbaľovacieho ovládania ako osobné rekordy */
+.history-details {
+    margin: 0;
+    padding: 0;
+}
+
+.history-main-summary {
+    display: list-item;
+    list-style: disclosure-closed;
+    padding: 10px 0;
+    margin: 0;
+    color: #29AFE0;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.history-details[open] > .history-main-summary {
+    list-style: disclosure-open;
+}
+
+.history-main-summary::-webkit-details-marker {
+    display: inline;
+}
+
+.history-main-summary::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Graf tréningov: nechaj malý vnútorný okraj pred prvým a za posledným mesiacom. */
+.monthly-chart-container {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+
+@media (max-width: 600px) {
+    .date-time-fields input[type="date"] {
+        width: 180px;
+    }
+
+    .date-time-fields input[type="time"] {
+        width: 125px;
+    }
+
+    .history-main-summary {
+        font-size: 16px;
+        padding: 9px 0;
+    }
+
+    .monthly-chart-container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+}
