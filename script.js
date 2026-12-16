@@ -451,6 +451,22 @@ function updateMonthlyWorkoutsChart() {
 
     monthlyWorkoutsChart = new Chart(ctx, {
         type: "bar",
+        plugins: [{
+            id: "monthlyChartRightBorder",
+            afterDraw(chart) {
+                const area = chart.chartArea;
+                if (!area) return;
+                const context = chart.ctx;
+                context.save();
+                context.strokeStyle = "#4b5563";
+                context.lineWidth = 1;
+                context.beginPath();
+                context.moveTo(area.right, area.top);
+                context.lineTo(area.right, area.bottom);
+                context.stroke();
+                context.restore();
+            }
+        }],
         data: {
             labels: months,
             datasets: [{

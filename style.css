@@ -1858,3 +1858,19 @@ input:focus {
 }
 
 /* Mesačný graf: jasná zvislá os a mriežka ukončená presne na hranici grafu */
+
+
+/* História – zarovnanie rozbaľovacieho riadka s filtrami vnútri karty */
+.history-details > .history-main-summary {
+    box-sizing: border-box;
+    padding-left: 36px;
+    padding-right: 0;
+    width: 100%;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .history-details > .history-main-summary {
+        padding-left: 36px;
+    }
+}
