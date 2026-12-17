@@ -1797,3 +1797,77 @@ input:focus {
 .history-details {
     margin: 0;
 }
+
+
+/* Jemné doladenie medzier podľa posledných pripomienok */
+.workout #currentWorkout h3 {
+    margin-bottom: 8px;
+}
+
+.workout > button:last-child {
+    margin-top: 8px;
+}
+
+.history > h2 {
+    margin-bottom: 8px;
+}
+
+.history > .history-details > summary {
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+
+.history .history-filters {
+    margin: 3px 0 8px;
+}
+
+.history .history-filters > summary {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.history .history-filters .filter-options {
+    margin-top: 4px;
+    gap: 2px;
+}
+
+.history .history-filters .filter-options > label:first-child {
+    margin-top: 3px;
+}
+
+@media (max-width: 600px) {
+    .workout #currentWorkout h3 {
+        margin-bottom: 7px;
+    }
+
+    .workout > button:last-child {
+        margin-top: 7px;
+    }
+
+    .history > h2 {
+        margin-bottom: 7px;
+    }
+
+    .history > .history-details > summary {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .history .history-filters {
+        margin: 2px 0 7px;
+    }
+
+    .history .history-filters > summary {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .history .history-filters .filter-options {
+        margin-top: 3px;
+        gap: 2px;
+    }
+
+    .history .history-filters .filter-options > label:first-child {
+        margin-top: 2px;
+    }
+}
